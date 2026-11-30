@@ -1,23 +1,11 @@
 import tkinter as tk
 from tkinter import messagebox
 
-def window_processing():
-    grapefruit = grapefruit_cnt.get()
-    banana = banana_cnt.get()
-    tomato = tomato_cnt.get()
-    dragonfruit = dragonfruit_cnt.get()
+def quiz_one_answer_process():
+    pass
 
-    sebastian = sebastian_cnt.get()
-    maru = maru_cnt.get()
-    alex = alex_cnt.get()
-    emily = emily_cnt.get()
-
-    autumn = autumn_cnt.get()
-    winter = winter_cnt.get()
-    spring = spring_cnt.get()
-    summer = summer_cnt.get()
-
-
+def update_total():
+    
 
 # what fruit are you?
 grapefruit_cnt = tk.IntVar()
@@ -48,3 +36,6 @@ spring_cnt = tk.IntVar()
 spring_cnt.set(0)
 summer_cnt = tk.IntVar()
 summer_cnt.set(0)
+
+q1a = tk.Checkbutton(window, text='Extroverted',variable=dragonfruit_cnt, onvalue=1, offvalue=0, command=update_total)
+q1a.pack()
