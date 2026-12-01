@@ -1,4 +1,128 @@
 question_11 = {
+    "Green" : "1", 
+    "Black" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+question_12 = {
+    "Throwing a football" : "1", 
+    "Working on a motorcycle" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+question_13 = {
+    "A nice meal" : "1", 
+    "A frog" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+question_14 = {
+    "A bright, sunny day" : "1", 
+    "A rainy, gloomy day" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+question_15 = {
+    "Sports player" : "1", 
+    "Computer Scientist" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+question_16 = {
+    "Sports" : "1", 
+    "Horror" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+question_17 = {
+    "Dinner at a nice restaurant" : "1", 
+    "Going for a drive to nowhere" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+question_18 = {
+    "Start with a nice morning workout" : "1", 
+    "Sleep in until noon" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+question_19 = {
+    "Make it to pro level sports" : "1", 
+    "Move to the big city" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+question_20 = {
+    "Varsity jacket and jeans" : "1", 
+    "Black hoodie and sweat pants" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+}
+question_21 = {
+    "Extroverted" : "1", 
+    "Introverted" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+}
+question_22 = {
+    "Extroverted" : "1", 
+    "Introverted" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+}
+question_23 = {
+    "Extroverted" : "1", 
+    "Introverted" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+}
+question_24 = {
+    "Extroverted" : "1", 
+    "Introverted" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+}
+question_25 = {
+    "Extroverted" : "1", 
+    "Introverted" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+}
+question_26 = {
+    "Extroverted" : "1", 
+    "Introverted" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+}
+question_27 = {
+    "Extroverted" : "1", 
+    "Introverted" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+}
+question_28 = {
+    "Extroverted" : "1", 
+    "Introverted" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+}
+question_29 = {
+    "Extroverted" : "1", 
+    "Introverted" : "2", 
+    "Mildly Introverted" : "3", 
+    "Mildly Extroverted" : "4"
+}
+}
+question_30 = {
     "Extroverted" : "1", 
     "Introverted" : "2", 
     "Mildly Introverted" : "3", 
