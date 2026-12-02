@@ -145,45 +145,45 @@ def open_quiz_three():
 
     frame.bind('<Configure>', lambda e: canvas.configure(scrollregion=canvas.bbox('all')))
 
-    q_3_question_1 = tk.Label(frame, text="1: What's your favorite color?", font=("Arial", 12, "bold"))
+    q_3_question_1 = tk.Label(frame, text="1: What's your favorite holiday?", font=("Arial", 12, "bold"))
     q_3_question_1.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_11.items():
+    for (text, value) in question_21.items():
         Radiobutton(frame, text = text, variable = v1, value = value).pack(side = TOP, ipady = 5, anchor = W)
     q_3_question_2 = tk.Label(frame, text="2: What's your favorite movie/book genre?", font=("Arial", 12, "bold"))
     q_3_question_2.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_12.items():
+    for (text, value) in question_22.items():
         Radiobutton(frame, text = text, variable = v2, value = value).pack(side = TOP, ipady = 5, anchor = W)
     q_3_question_3 = tk.Label(frame, text="3: What's your biggest fear?", font=("Arial", 12, "bold"))
     q_3_question_3.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_13.items():
+    for (text, value) in question_23.items():
         Radiobutton(frame, text = text, variable = v3, value = value).pack(side = TOP, ipady = 5, anchor = W)
     q_3_question_4 = tk.Label(frame, text="4: If you had to choose, which animal would you turn into?", font=("Arial", 12, "bold"))
     q_3_question_4.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_14.items():
+    for (text, value) in question_24.items():
         Radiobutton(frame, text = text, variable = v4, value = value).pack(side = TOP, ipady = 5, anchor = W)
     q_3_question_5 = tk.Label(frame, text="5: Pick a fruit.", font=("Arial", 12, "bold"))
     q_3_question_5.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_15.items():
+    for (text, value) in question_25.items():
         Radiobutton(frame, text = text, variable = v5, value = value).pack(side = TOP, ipady = 5, anchor = W)
     q_3_question_6 = tk.Label(frame, text="6: At a buffet, what do you start with?", font=("Arial", 12, "bold"))
     q_3_question_6.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_16.items():
+    for (text, value) in question_26.items():
         Radiobutton(frame, text = text, variable = v6, value = value).pack(side = TOP, ipady = 5, anchor = W)
     q_3_question_7 = tk.Label(frame, text="7: You're stranded on a deserted island. What 1 item do you bring with you?", font=("Arial", 12, "bold"))
     q_3_question_7.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_17.items():
+    for (text, value) in question_27.items():
         Radiobutton(frame, text = text, variable = v7, value = value).pack(side = TOP, ipady = 5, anchor = W)
     q_3_question_8 = tk.Label(frame, text="8: What's your favorite snack?", font=("Arial", 12, "bold"))
     q_3_question_8.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_18.items():
+    for (text, value) in question_28.items():
         Radiobutton(frame, text = text, variable = v8, value = value).pack(side = TOP, ipady = 5, anchor = W)
     q_3_question_9 = tk.Label(frame, text="9: What's your favorite drink?", font=("Arial", 12, "bold"))
     q_3_question_9.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_19.items():
+    for (text, value) in question_29.items():
         Radiobutton(frame, text = text, variable = v9, value = value).pack(side = TOP, ipady = 5, anchor = W)
     q_3_question_10 = tk.Label(frame, text="10: What's your favorite time of day?", font=("Arial", 12, "bold"))
     q_3_question_10.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_20.items():
+    for (text, value) in question_30.items():
         Radiobutton(frame, text = text, variable = v10, value = value).pack(side = TOP, ipady = 5, anchor = W)
     submit_btn = tk.Button(frame, text="Submit", command=calculate_score_three, font=("Arial", 14, "bold"))
     submit_btn.pack(side = TOP, padx = 10, pady = 12, anchor = W)
