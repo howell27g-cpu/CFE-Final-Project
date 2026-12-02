@@ -145,7 +145,7 @@ def open_quiz_three():
 
     frame.bind('<Configure>', lambda e: canvas.configure(scrollregion=canvas.bbox('all')))
 
-    q_3_question_1 = tk.Label(frame, text="1: What's your favorite holiday?", font=("Arial", 12, "bold"))
+    q_3_question_1 = tk.Label(frame, text="1: What's your favorite color?", font=("Arial", 12, "bold"))
     q_3_question_1.pack(side = TOP, anchor = W, padx = 10, pady = 8)
     for (text, value) in question_11.items():
         Radiobutton(frame, text = text, variable = v1, value = value).pack(side = TOP, ipady = 5, anchor = W)
