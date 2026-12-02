@@ -393,9 +393,9 @@ def calculate_score_one():
     elif score >= 18 and score <= 24:
         messagebox.showinfo("Result", "You are a Tomato\n \nYou value a quiet life and only socialize with those you’re extremely close with. It takes a lot to get you out of your shell, but once you’re friends with someone you’re fiercely loyal.\nNice quiet jobs that need patience and consideration would be great for you. Some potential careers like a Librarian, Research Analyst, or Instructional Designer fit this.")
     elif score >= 25 and score <= 31:
-        messagebox.showinfo("Result", "You are a Banana")
+        messagebox.showinfo("Result", "You are a Banana\n \nYou’re a kind soul who always puts others before yourself. You make an effort to get all other factors out of the way, so you can devote your time and energy to helping others.\nYou would find humanitarian work fulfilling. Jobs like Social Worker, Therapist, or Nonprofit worker, would fit this description.")
     else:
-        messagebox.showinfo("Result", "You are a Grapefruit")
+        messagebox.showinfo("Result", "You are a Grapefruit\n \nYou’re a very spontaneous person, when you see or hear about something that interests you, you act on it.\nJobs that give flexibility would be great for you. Jobs like Professor, Web Designer, and anything freelance would give you more flexibility to act on your whims.")
 
 def calculate_score_two():
     score = 0
