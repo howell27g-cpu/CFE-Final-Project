@@ -7,70 +7,9 @@ from tkinter.ttk import *
 root = tk.Tk()
 root.title('Menu')
 
-def open_quiz_one():
-    quiz_one = tk.Toplevel()
-    quiz_one.title('Which Fruit Are You?')
-
-    canvas = tk.Canvas(quiz_one, width=500, height=750)
-    canvas.pack(side=LEFT, fill=BOTH, expand=True)
-
-    scrollbar = ttk.Scrollbar(quiz_one, orient=VERTICAL, command=canvas.yview)
-    scrollbar.pack(side=RIGHT, fill=Y)
-
-    canvas.configure(yscrollcommand=scrollbar.set)
-
-    frame = tk.Frame(canvas)
-    canvas.create_window((0, 0), window=frame, anchor='nw')
-
-    frame.bind('<Configure>', lambda e: canvas.configure(scrollregion=canvas.bbox('all')))
-
-    q_1_question_1 = tk.Label(frame, text="1: How social are you?", font=("Arial", 12, "bold"))
-    q_1_question_1.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_1.items():
-        Radiobutton(frame, text = text, variable = v1, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_1_question_2 = tk.Label(frame, text="2: How would you like to spend a day off?", font=("Arial", 12, "bold"))
-    q_1_question_2.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_2.items():
-        Radiobutton(frame, text = text, variable = v2, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_1_question_3 = tk.Label(frame, text="3: What trait is most important to you?", font=("Arial", 12, "bold"))
-    q_1_question_3.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_3.items():
-        Radiobutton(frame, text = text, variable = v3, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_1_question_4 = tk.Label(frame, text="4: Pick a season.", font=("Arial", 12, "bold"))
-    q_1_question_4.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_4.items():
-        Radiobutton(frame, text = text, variable = v4, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_1_question_5 = tk.Label(frame, text="5: Which of these is your favorite STEM subject?", font=("Arial", 12, "bold"))
-    q_1_question_5.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_5.items():
-        Radiobutton(frame, text = text, variable = v5, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_1_question_6 = tk.Label(frame, text="6: Where is your dream location to live?", font=("Arial", 12, "bold"))
-    q_1_question_6.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_6.items():
-        Radiobutton(frame, text = text, variable = v6, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_1_question_7 = tk.Label(frame, text="7: Which social media platform do you primarily use?", font=("Arial", 12, "bold"))
-    q_1_question_7.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_7.items():
-        Radiobutton(frame, text = text, variable = v7, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_1_question_8 = tk.Label(frame, text="8: How do you work on large projects?", font=("Arial", 12, "bold"))
-    q_1_question_8.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_8.items():
-        Radiobutton(frame, text = text, variable = v8, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_1_question_9 = tk.Label(frame, text="9: You just won the lottery, what's the first thing you do?", font=("Arial", 12, "bold"))
-    q_1_question_9.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_9.items():
-        Radiobutton(frame, text = text, variable = v9, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_1_question_10 = tk.Label(frame, text="10: How do you deal with stress?", font=("Arial", 12, "bold"))
-    q_1_question_10.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_10.items():
-        Radiobutton(frame, text = text, variable = v10, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    submit_btn = tk.Button(frame, text="Submit", command=calculate_score_one, font=("Arial", 14, "bold"))
-    submit_btn.pack(side = TOP, padx = 10, pady = 12, anchor = W)
-
-
-def open_quiz_two():
+def create_quiz(title: str, questions: list, options: list, quiz_num: int):
     quiz_two = tk.Toplevel()
-    quiz_two.title('Which Stardew Valley Character Are You?')
+    quiz_two.title(title)
 
     canvas = tk.Canvas(quiz_two, width=500, height=750)
     canvas.pack(side=LEFT, fill=BOTH, expand=True)
@@ -85,119 +24,21 @@ def open_quiz_two():
 
     frame.bind('<Configure>', lambda e: canvas.configure(scrollregion=canvas.bbox('all')))
 
-    q_2_question_1 = tk.Label(frame, text="1: Which color is most appealing to you?", font=("Arial", 12, "bold"))
-    q_2_question_1.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_11.items():
-        Radiobutton(frame, text = text, variable = v1, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_2_question_2 = tk.Label(frame, text="2: Which of these would you enjoy doing in your free time?", font=("Arial", 12, "bold"))
-    q_2_question_2.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_12.items():
-        Radiobutton(frame, text = text, variable = v2, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_2_question_3 = tk.Label(frame, text="3: Which of the following would you like to receive as a gift?", font=("Arial", 12, "bold"))
-    q_2_question_3.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_13.items():
-        Radiobutton(frame, text = text, variable = v3, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_2_question_4 = tk.Label(frame, text="4: Which sounds like the most pleasant day?", font=("Arial", 12, "bold"))
-    q_2_question_4.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_14.items():
-        Radiobutton(frame, text = text, variable = v4, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_2_question_5 = tk.Label(frame, text="5: What job sounds the most interesting to you?", font=("Arial", 12, "bold"))
-    q_2_question_5.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_15.items():
-        Radiobutton(frame, text = text, variable = v5, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_2_question_6 = tk.Label(frame, text="6: What's your favorite type of movie?", font=("Arial", 12, "bold"))
-    q_2_question_6.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_16.items():
-        Radiobutton(frame, text = text, variable = v6, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_2_question_7 = tk.Label(frame, text="7: What's your picturesque date?", font=("Arial", 12, "bold"))
-    q_2_question_7.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_17.items():
-        Radiobutton(frame, text = text, variable = v7, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_2_question_8 = tk.Label(frame, text="8: How would you like to start your morning?", font=("Arial", 12, "bold"))
-    q_2_question_8.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_18.items():
-        Radiobutton(frame, text = text, variable = v8, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_2_question_9 = tk.Label(frame, text="9: What's your primary goal?", font=("Arial", 12, "bold"))
-    q_2_question_9.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_19.items():
-        Radiobutton(frame, text = text, variable = v9, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_2_question_10 = tk.Label(frame, text="10: What would you like to wear most?", font=("Arial", 12, "bold"))
-    q_2_question_10.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_20.items():
-        Radiobutton(frame, text = text, variable = v10, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    submit_btn = tk.Button(frame, text="Submit", command=calculate_score_two, font=("Arial", 14, "bold"))
+    var_list = [StringVar(value=None) for _ in range(len(questions))]
+
+    for i in range(len(questions)):
+        var_list[i] = add_question(frame, f"{i+1}: {questions[i]}", options[i], var_list[i])
+
+    submit_btn = tk.Button(frame, text="Submit", command=lambda: calculate_score(var_list, quiz_num), font=("Arial", 14, "bold"))
     submit_btn.pack(side = TOP, padx = 10, pady = 12, anchor = W)
 
-def open_quiz_three():
-    quiz_three = tk.Toplevel()
-    quiz_three.title('Which Season Are You?')
 
-    canvas = tk.Canvas(quiz_three, width=500, height=750)
-    canvas.pack(side=LEFT, fill=BOTH, expand=True)
-
-    scrollbar = ttk.Scrollbar(quiz_three, orient=VERTICAL, command=canvas.yview)
-    scrollbar.pack(side=RIGHT, fill=Y)
-
-    canvas.configure(yscrollcommand=scrollbar.set)
-
-    frame = tk.Frame(canvas)
-    canvas.create_window((0, 0), window=frame, anchor='nw')
-
-    frame.bind('<Configure>', lambda e: canvas.configure(scrollregion=canvas.bbox('all')))
-
-    q_3_question_1 = tk.Label(frame, text="1: What's your favorite holiday?", font=("Arial", 12, "bold"))
-    q_3_question_1.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_21.items():
-        Radiobutton(frame, text = text, variable = v1, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_3_question_2 = tk.Label(frame, text="2: What's your favorite movie/book genre?", font=("Arial", 12, "bold"))
-    q_3_question_2.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_22.items():
-        Radiobutton(frame, text = text, variable = v2, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_3_question_3 = tk.Label(frame, text="3: What's your biggest fear?", font=("Arial", 12, "bold"))
-    q_3_question_3.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_23.items():
-        Radiobutton(frame, text = text, variable = v3, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_3_question_4 = tk.Label(frame, text="4: If you had to choose, which animal would you turn into?", font=("Arial", 12, "bold"))
-    q_3_question_4.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_24.items():
-        Radiobutton(frame, text = text, variable = v4, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_3_question_5 = tk.Label(frame, text="5: Pick a fruit.", font=("Arial", 12, "bold"))
-    q_3_question_5.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_25.items():
-        Radiobutton(frame, text = text, variable = v5, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_3_question_6 = tk.Label(frame, text="6: At a buffet, what do you start with?", font=("Arial", 12, "bold"))
-    q_3_question_6.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_26.items():
-        Radiobutton(frame, text = text, variable = v6, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_3_question_7 = tk.Label(frame, text="7: You're stranded on a deserted island. What 1 item do you bring with you?", font=("Arial", 12, "bold"))
-    q_3_question_7.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_27.items():
-        Radiobutton(frame, text = text, variable = v7, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_3_question_8 = tk.Label(frame, text="8: What's your favorite snack?", font=("Arial", 12, "bold"))
-    q_3_question_8.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_28.items():
-        Radiobutton(frame, text = text, variable = v8, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_3_question_9 = tk.Label(frame, text="9: What's your favorite drink?", font=("Arial", 12, "bold"))
-    q_3_question_9.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_29.items():
-        Radiobutton(frame, text = text, variable = v9, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    q_3_question_10 = tk.Label(frame, text="10: What's your favorite time of day?", font=("Arial", 12, "bold"))
-    q_3_question_10.pack(side = TOP, anchor = W, padx = 10, pady = 8)
-    for (text, value) in question_30.items():
-        Radiobutton(frame, text = text, variable = v10, value = value).pack(side = TOP, ipady = 5, anchor = W)
-    submit_btn = tk.Button(frame, text="Submit", command=calculate_score_three, font=("Arial", 14, "bold"))
-    submit_btn.pack(side = TOP, padx = 10, pady = 12, anchor = W)
-
-v1 = StringVar(value=None)
-v2 = StringVar(value=None)
-v3 = StringVar(value=None)
-v4 = StringVar(value=None)
-v5 = StringVar(value=None)
-v6 = StringVar(value=None)
-v7 = StringVar(value=None)
-v8 = StringVar(value=None)
-v9 = StringVar(value=None)
-v10 = StringVar(value=None)
+def add_question(frame, question_text: str, question_dict: dict, variable: StringVar):
+    question_label = tk.Label(frame, text=question_text, font=("Arial", 12, "bold"))
+    question_label.pack(side=TOP, anchor=W, padx=10, pady=8)
+    for (text, value) in question_dict.items():
+        Radiobutton(frame, text=text, variable=variable, value=value).pack(side=TOP, ipady=5, anchor=W)
+    return variable 
 
 # What fruit are you? quiz
 question_1 = {
@@ -261,6 +102,9 @@ question_10 = {
     "Exercise" : "1"
 }
 
+quiz_one_questions = ["What fruit are you?" , "How would you like to spend a day off?", "What trait is most important to you?", "Pick a season:", "Which of these is your favorite STEM subject?", "Where's your dream location to live?", "What social media do you primarily use?", "How do you work on large projects?", "You just wonthe lotter, what's the first thing you do?", "How do you deal with stress?"]
+quiz_one_options = [question_1, question_2, question_3, question_4, question_5, question_6, question_7, question_8, question_9, question_10]
+
 # What stardew valley character are you? quiz
 question_11 = {
     "Green" : "1", 
@@ -322,6 +166,9 @@ question_20 = {
     "Bright colorful unique outfit" : "3", 
     "Overalls and tee shirt" : "4"
 }
+
+quiz_two_questions = ["Which color is most appealing to you?", "Which of these would you enjoy doing in your free time?", "Which of the following would you like to recieve as a gift the most?", "Which sounds like the most pleasant day?", "What job sounds the most interesting to you?", "What's your favorite type of movie?", "What's your picturesque date?", "How would you like to start your morning?", "What's your primary goal?", "What would you like to wear most?"]
+quiz_two_options = [question_11, question_12, question_13, question_14, question_15, question_16, question_17, question_18, question_19, question_20]
 
 # What season are you? quiz
 question_21 = {
@@ -385,50 +232,50 @@ question_30 = {
     "Afternoon" : "4"
 }
 
-def calculate_score_one():
-    score = 0
-    score += int(v1.get()) + int(v2.get()) + int(v3.get()) + int(v4.get()) + int(v5.get()) + int(v6.get()) + int(v7.get()) + int(v8.get()) + int(v9.get()) + int(v10.get())
-    if score >=10 and score <= 17:
-        messagebox.showinfo("Result", "You are a Dragonfruit\n \nYou’re a people person. You spend as much time as you can talking to other people, gossiping, small talking, and general chatting.\nJobs that require people skills are built for you. Potential careers that match this might include: Event Planner, School Teacher, or a Sales Associate.")
-    elif score >= 18 and score <= 24:
-        messagebox.showinfo("Result", "You are a Tomato\n \nYou value a quiet life and only socialize with those you’re extremely close with. It takes a lot to get you out of your shell, but once you’re friends with someone you’re fiercely loyal.\nNice quiet jobs that need patience and consideration would be great for you. Some potential careers like a Librarian, Research Analyst, or Instructional Designer fit this.")
-    elif score >= 25 and score <= 31:
-        messagebox.showinfo("Result", "You are a Banana\n \nYou’re a kind soul who always puts others before yourself. You make an effort to get all other factors out of the way, so you can devote your time and energy to helping others.\nYou would find humanitarian work fulfilling. Jobs like Social Worker, Therapist, or Nonprofit worker, would fit this description.")
-    else:
-        messagebox.showinfo("Result", "You are a Grapefruit\n \nYou’re a very spontaneous person, when you see or hear about something that interests you, you act on it.\nJobs that give flexibility would be great for you. Jobs like Professor, Web Designer, and anything freelance would give you more flexibility to act on your whims.")
+quiz_three_questions = ["What's your favorite holiday?", "What's your favorite movie/book genre?", "What's your biggest fear?", "If you had to choose, which animal would you turn into?", "Pick a fruit:", "At a buffet, what do you start with?", "You're stranded on a deserted island. What 1 item do you bring with you?", "What's your favorite snack?", "What's your favorite drink?", "What's your favorite time of day?"]
+quiz_three_options = [question_21, question_22, question_23, question_24, question_25, question_26, question_27, question_28, question_29, question_30]
 
-def calculate_score_two():
+def calculate_score(var_list, quiz_num):
     score = 0
-    score += int(v1.get()) + int(v2.get()) + int(v3.get()) + int(v4.get()) + int(v5.get()) + int(v6.get()) + int(v7.get()) + int(v8.get()) + int(v9.get()) + int(v10.get())
-    if score >=10 and score <= 17:
-        messagebox.showinfo("Result", "You are Alex!\n \nYou are a sporty physically inclined person that always watches their favorite team play on game day. You enjoy physical activity and stimulation above all else.\nWhile becoming a professional athlete is unlikely and unrealistic for many, there are still many sport related jobs. You could become a personal trainer, a sports statistician, or even an athletics scout.")
-    elif score >= 18 and score <= 24:
-        messagebox.showinfo("Result", "You are Sebastian!\n \nJust like Sebastian, you enjoy time to yourself, independence, and gloomy scenery. You don’t like other people imposing their thoughts and opinions on you.\nYou might prefer jobs that work behind the scenes, and don’t involve dealing with people. Like Sebastion, you may enjoy computer science, but there are other career paths that share this trait like staticians or archivists.")
-    elif score >= 25 and score <= 31:
-        messagebox.showinfo("Result", "You are Emily!\n \nYou walk your own path with no care what other people think about it. You enjoy the arts and freedom to do and make what you want.\nThere are lots of creative jobs that allow you to express yourself and have freedom. Whether it be as a traditional artist, an interior designer, or a graphic designer, you can express yourself and get paid to do so.")
-    else:
-        messagebox.showinfo("Result", "You are Maru!\n \nYou are naturally curious and want to learn as much as you can about a subject that interests you. You want to discover new things and contribute to the wealth of knowledge shared across the globe.\nDepending on what you find most interesting, there are lots of different jobs for making discoveries. Biologists, epidemiologists, and chemists all make new discoveries. There are even more research dependent jobs out there as well.")
+    for var in var_list:
+        score += int(var.get())
 
-def calculate_score_three():
-    score = 0
-    score += int(v1.get()) + int(v2.get()) + int(v3.get()) + int(v4.get()) + int(v5.get()) + int(v6.get()) + int(v7.get()) + int(v8.get()) + int(v9.get()) + int(v10.get())
-    if score >=10 and score <= 17:
-        messagebox.showinfo("Result", "Your season is Autumn!\n \nYou are cool and collected, logical, and may even enjoy getting into a little mischief. When you want to do something you act on it and make it happen, whether it be a professional endeavor or for fun.\nA career in logistics where you make decisions based on the resources and knowledge you have, would suit you well. ")
-    elif score >= 18 and score <= 24:
-        messagebox.showinfo("Result", "Your season is Winter!\n \nYou’re adventurous yet cautious. You take calculated risks, and never act rashly. You are always up to go somewhere new.\nJobs involving travel would quench your thirst for adventure. Some jobs like this include: Business Consultant, Travel Agent, and Language Teacher around the world.")
-    elif score >= 25 and score <= 31:
-        messagebox.showinfo("Result", "Your season is Spring!\n \nYou are very particular about how things happen, and when they happen. You like to be in control and struggle with happenings outside your control.\nJobs where you’re your own boss are best for you so you can decide how you operate. Jobs like Plumber, Tutor, Carpenter, and any other freelance work fits the bill.")
-    else:
-        messagebox.showinfo("Result", "Your season is Summer!\n \nYou’re a workaholic, when you set your mind to something it will happen. You maximize every part of your life to enjoy everything as much as possible.\nJobs that require planning and management would fit you the best. Jobs like General Manager, Operations Manager, and Business Analyst would fit you well.")
+    if(quiz_num == 1):
+        if score >=10 and score <= 17:
+            messagebox.showinfo("Result", "You are a Dragonfruit\n \nYou’re a people person. You spend as much time as you can talking to other people, gossiping, small talking, and general chatting.\nJobs that require people skills are built for you. Potential careers that match this might include: Event Planner, School Teacher, or a Sales Associate.")
+        elif score >= 18 and score <= 24:
+            messagebox.showinfo("Result", "You are a Tomato\n \nYou value a quiet life and only socialize with those you’re extremely close with. It takes a lot to get you out of your shell, but once you’re friends with someone you’re fiercely loyal.\nNice quiet jobs that need patience and consideration would be great for you. Some potential careers like a Librarian, Research Analyst, or Instructional Designer fit this.")
+        elif score >= 25 and score <= 31:
+            messagebox.showinfo("Result", "You are a Banana\n \nYou’re a kind soul who always puts others before yourself. You make an effort to get all other factors out of the way, so you can devote your time and energy to helping others.\nYou would find humanitarian work fulfilling. Jobs like Social Worker, Therapist, or Nonprofit worker, would fit this description.")
+        else:
+            messagebox.showinfo("Result", "You are a Grapefruit\n \nYou’re a very spontaneous person, when you see or hear about something that interests you, you act on it.\nJobs that give flexibility would be great for you. Jobs like Professor, Web Designer, and anything freelance would give you more flexibility to act on your whims.")
+    elif(quiz_num == 2):
+        if score >=10 and score <= 17:
+            messagebox.showinfo("Result", "You are Alex!\n \nYou are a sporty physically inclined person that always watches their favorite team play on game day. You enjoy physical activity and stimulation above all else.\nWhile becoming a professional athlete is unlikely and unrealistic for many, there are still many sport related jobs. You could become a personal trainer, a sports statistician, or even an athletics scout.")
+        elif score >= 18 and score <= 24:
+            messagebox.showinfo("Result", "You are Sebastian!\n \nJust like Sebastian, you enjoy time to yourself, independence, and gloomy scenery. You don’t like other people imposing their thoughts and opinions on you.\nYou might prefer jobs that work behind the scenes, and don’t involve dealing with people. Like Sebastion, you may enjoy computer science, but there are other career paths that share this trait like staticians or archivists.")
+        elif score >= 25 and score <= 31:
+            messagebox.showinfo("Result", "You are Emily!\n \nYou walk your own path with no care what other people think about it. You enjoy the arts and freedom to do and make what you want.\nThere are lots of creative jobs that allow you to express yourself and have freedom. Whether it be as a traditional artist, an interior designer, or a graphic designer, you can express yourself and get paid to do so.")
+        else:
+            messagebox.showinfo("Result", "You are Maru!\n \nYou are naturally curious and want to learn as much as you can about a subject that interests you. You want to discover new things and contribute to the wealth of knowledge shared across the globe.\nDepending on what you find most interesting, there are lots of different jobs for making discoveries. Biologists, epidemiologists, and chemists all make new discoveries. There are even more research dependent jobs out there as well.")
+    elif(quiz_num == 3):
+        if score >=10 and score <= 17:
+            messagebox.showinfo("Result", "Your season is Autumn!\n \nYou are cool and collected, logical, and may even enjoy getting into a little mischief. When you want to do something you act on it and make it happen, whether it be a professional endeavor or for fun.\nA career in logistics where you make decisions based on the resources and knowledge you have, would suit you well. ")
+        elif score >= 18 and score <= 24:
+            messagebox.showinfo("Result", "Your season is Winter!\n \nYou’re adventurous yet cautious. You take calculated risks, and never act rashly. You are always up to go somewhere new.\nJobs involving travel would quench your thirst for adventure. Some jobs like this include: Business Consultant, Travel Agent, and more.")
+        elif score >= 25 and score <= 31:
+            messagebox.showinfo("Result", "Your season is Spring!\n \nYou are a very creative person who enjoys expressing yourself through art, music, or writing. You are always looking for new ways to express yourself.\nCreative jobs that allow you to express yourself would be great for you. Jobs like Graphic Designer, Musician, or Writer would fit this description.")
+        else:
+            messagebox.showinfo("Result", "Your season is Summer!\n \nYou are a very social person who enjoys being around other people. You are always looking for new experiences and adventures.\nJobs that involve working with people would be great for you. Jobs like Event Planner, Tour Guide, or Teacher would fit this description.")
 
 root.geometry('500x250')
 choose_quiz_label = tk.Label(root, text='Choose a quiz to take:', font=("Arial", 16, "bold"))
 choose_quiz_label.pack(pady=20)
-quiz_one_button = tk.Button(root, text='Which Fruit Are You?', command=open_quiz_one, font=("Arial", 14, "bold"))
+quiz_one_button = tk.Button(root, text='Which Fruit Are You?', command=lambda: create_quiz("What Fruit Are You?", quiz_one_questions, quiz_one_options, 1), font=("Arial", 14, "bold"))
 quiz_one_button.pack(pady=10)
-quiz_two_button = tk.Button(root, text='Which Stardew Valley Character Are You?', command=open_quiz_two, font=("Arial", 14, "bold"))
+quiz_two_button = tk.Button(root, text='Which Stardew Valley Character Are You?', command=lambda: create_quiz("Which Stardew Valley Character Are You?", quiz_two_questions, quiz_two_options, 2), font=("Arial", 14, "bold"))
 quiz_two_button.pack(pady=10)
-quiz_three_button = tk.Button(root, text='Which Season Are You?', command=open_quiz_three, font=("Arial", 14, "bold"))
+quiz_three_button = tk.Button(root, text='Which Season Are You?', command=lambda: create_quiz("Which Season Are You?", quiz_three_questions, quiz_three_options, 3), font=("Arial", 14, "bold"))
 quiz_three_button.pack(pady=10)
 
 root.mainloop()
