@@ -8,13 +8,13 @@ root = tk.Tk()
 root.title('Menu')
 
 def create_quiz(title: str, questions: list, options: list, quiz_num: int):
-    quiz_two = tk.Toplevel()
-    quiz_two.title(title)
+    quiz = tk.Toplevel()
+    quiz.title(title)
 
-    canvas = tk.Canvas(quiz_two, width=500, height=750)
+    canvas = tk.Canvas(quiz, width=500, height=750)
     canvas.pack(side=LEFT, fill=BOTH, expand=True)
 
-    scrollbar = ttk.Scrollbar(quiz_two, orient=VERTICAL, command=canvas.yview)
+    scrollbar = ttk.Scrollbar(quiz, orient=VERTICAL, command=canvas.yview)
     scrollbar.pack(side=RIGHT, fill=Y)
 
     canvas.configure(yscrollcommand=scrollbar.set)
