@@ -7,6 +7,7 @@ from tkinter.ttk import *
 root = tk.Tk()
 root.title('Menu')
 
+#function to create quiz windows, takes in questions and options list as well as which quiz number it is in order to form the window
 def create_quiz(title: str, questions: list, options: list, quiz_num: int):
     quiz = tk.Toplevel()
     quiz.title(title)
@@ -32,7 +33,7 @@ def create_quiz(title: str, questions: list, options: list, quiz_num: int):
     submit_btn = tk.Button(frame, text="Submit", command=lambda: calculate_score(var_list, quiz_num), font=("Arial", 14, "bold"))
     submit_btn.pack(side = TOP, padx = 10, pady = 12, anchor = W)
 
-
+#function to create questions, takes in question list and dictionary to assign radio button options for each which add to variables that we can use later for determining personality and things
 def add_question(frame, question_text: str, question_dict: dict, variable: StringVar):
     question_label = tk.Label(frame, text=question_text, font=("Arial", 12, "bold"))
     question_label.pack(side=TOP, anchor=W, padx=10, pady=8)
@@ -235,6 +236,7 @@ question_30 = {
 quiz_three_questions = ["What's your favorite holiday?", "What's your favorite movie/book genre?", "What's your biggest fear?", "If you had to choose, which animal would you turn into?", "Pick a fruit:", "At a buffet, what do you start with?", "You're stranded on a deserted island. What 1 item do you bring with you?", "What's your favorite snack?", "What's your favorite drink?", "What's your favorite time of day?"]
 quiz_three_options = [question_21, question_22, question_23, question_24, question_25, question_26, question_27, question_28, question_29, question_30]
 
+#takes variables from one of 3 quizzes and sums them, finds what range the total falls into and gives you a blurb based on that personality
 def calculate_score(var_list, quiz_num):
     score = 0
     for var in var_list:
@@ -268,6 +270,7 @@ def calculate_score(var_list, quiz_num):
         else:
             messagebox.showinfo("Result", "Your season is Summer!\n \nYou are a very social person who enjoys being around other people. You are always looking for new experiences and adventures.\nJobs that involve working with people would be great for you. Jobs like Event Planner, Tour Guide, or Teacher would fit this description.")
 
+#initialize menu window
 root.geometry('500x250')
 choose_quiz_label = tk.Label(root, text='Choose a quiz to take:', font=("Arial", 16, "bold"))
 choose_quiz_label.pack(pady=20)
